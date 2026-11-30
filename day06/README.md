@@ -54,20 +54,8 @@ More details on each change are below.
 | **HTML, CSS and JavaScript** | The page layout, the design (CSS variables, dark mode) and the chart interactions (`plot.js`). |
 | **pytest** | The automated tests in `test_logic.py` and `test_app.py`. |
 
-## What changed from day04
+## Added features
 
-- **Design moved out of Python.** `app.py` no longer builds HTML tables (`to_html`). It sends plain data
-  (lists of rows) to the templates, and the templates decide how it looks.
-- **Templates split into pieces:**
-  - `base.html`: the shared layout (head, header, footer)
-  - `index.html`: the page content (upload form, error message)
-  - `_results.html`: the results section
-  - `_table.html`: one reusable table template for both result tables
-- **All styling in one CSS file:** `static/css/style.css`. The colors, fonts and spacing are
-  **CSS variables** at the top of the file, so changing ~10 lines changes the whole site.
-- **New look:** card layout, Inter font, summary cards per day with F, p and a
-  "Significant / Not significant" badge, column chips, tables with sticky headers, zebra rows and right-aligned numbers.
-- **Dark mode**, automatic from the computer's settings.
 - **Interactive plot** (Plotly, drawn in the browser instead of a Matplotlib image):
   - **Hover** over a point to see the unit, the day and the exact hemolysis value.
     Hover over a group mean to see the mean ± SEM and n.
@@ -140,9 +128,3 @@ To run the tests:
 python -m pytest -q test_logic.py test_app.py
 ```
 
-## How to change the design
-
-- **Colors, font, corner roundness:** edit the `:root { ... }` variables at the top of `static/css/style.css`
-  (and the dark-mode block below it).
-- **Plot colors:** edit `--group-1` … `--group-6` (and `--excluded` for excluded points) in `static/css/style.css`.
-- **Page layout or wording:** edit the files in `templates/`. No Python changes needed.
