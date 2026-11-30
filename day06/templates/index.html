@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Compare hemolysis between groups</h1>
+    <p class="lead">Upload a CSV with subject ID, group, time/day and hemolysis values.
+        The app detects the columns, runs a one-way ANOVA for each day and plots every unit over time.</p>
+</section>
+
+<section class="card">
+    <form class="upload-form" method="post" enctype="multipart/form-data">
+        <label class="field field-file">
+            <span class="field-label">CSV file</span>
+            <input type="file" name="file" accept=".csv,text/csv" required>
+        </label>
+        <label class="field field-alpha">
+            <span class="field-label">Significance level (α)</span>
+            <input type="number" name="alpha" min="0.000001" max="0.999999" step="any" value="{{ alpha_value }}" required>
+        </label>
+        <button class="button" type="submit">Analyze</button>
+    </form>
+</section>
+
+{% if error %}
+    <div class="alert" role="alert">
+        <strong>Something went wrong.</strong> {{ error }}
+    </div>
+{% endif %}
+
+{% if results %}
+    {% include "_results.html" %}
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+    {% if results %}
+        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+        <script src="{{ url_for('static', filename='js/plot.js') }}"></script>
+    {% endif %}
+{% endblock %}

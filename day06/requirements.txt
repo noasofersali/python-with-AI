@@ -1,0 +1,20 @@
+# Day 06 – Hemolysis Web App: Python packages needed to run the website
+#
+# Requires Python 3.10 or newer.
+#
+# Install everything with (run inside the day06 folder):
+#     pip install -r requirements.txt
+#
+# Then start the website with:
+#     python app.py
+# and open http://127.0.0.1:5000 in your browser.
+#
+# Note: the interactive chart (Plotly) and the font are loaded from the internet
+# by the browser, so they are not installed here, but the browser needs internet access.
+
+Flask>=3.0      # the web app: pages, file upload and recalculation after a click
+pandas>=2.0     # reading the CSV and organizing the data
+scipy>=1.11     # statistics: one-way ANOVA, Levene's test and Tukey HSD
+
+# Only needed to run the automated tests (python -m pytest -q test_logic.py test_app.py)
+pytest>=8.0

@@ -1,0 +1,14 @@
+# Files uploaded to the web apps while testing (data, not code)
+uploads/
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS system files
+.DS_Store
