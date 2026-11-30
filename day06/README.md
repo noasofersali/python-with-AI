@@ -94,7 +94,8 @@ More details on each change are below.
 | `templates/` | The HTML templates: `base.html`, `index.html`, `_results.html`, and the parts that are refreshed after a click (`_summary.html`, `_excluded.html`, `_tables.html`, `_table.html`). |
 | `static/css/style.css` | All the website styling, including the chart's colors. The theme variables are at the top. |
 | `static/js/plot.js` | The interactive chart: hover, click to exclude/include, and asking the server to recalculate. |
-| `uploads/` | Uploaded CSV files. Created automatically. |
+| `example_data/haemolysis_example.csv` | A **made-up example file** you can upload to try the app (see "Try it with the example file" below). |
+| `uploads/` | Where the app saves uploaded CSV files. It is created automatically when the app starts, so it is not included in the repository. |
 | `test_logic.py` | Tests for `logic.py`, including checks that the recalculated ANOVA matches scipy. |
 | `test_app.py` | Tests for the web routes: the page after a click, notes, and bad requests. |
 | `requirements.txt` | Required Python packages. |
@@ -109,6 +110,29 @@ python app.py
 Then open <http://127.0.0.1:5000> and upload a CSV.
 
 > The chart library (Plotly) is loaded from the internet, so the browser needs internet access to show the plot.
+
+### Try it with the example file
+
+You don't need your own data to try the app. Upload **`example_data/haemolysis_example.csv`**,
+leave α at 0.05 and click **Analyze**.
+
+This file is **made up for demonstration**: it is not real research data. It has the same format
+as a real hemolysis file:
+
+| Column | Meaning |
+|---|---|
+| `ID` | The unit (blood bag) number: 24 units, 501–524 |
+| `variable` | What was measured ("Hemolysis %") |
+| `time` | The day of the measurement: 0, 1 or 2 |
+| `value` | The hemolysis value (%) |
+| `group` | The treatment group: group 1, group 2 or group 3 (8 units each) |
+
+What you should see: on **day 0** there is no difference between the groups, on **day 1** a small
+significant difference appears, and on **day 2** the groups are clearly different (group 3 has the
+highest hemolysis). Try clicking a few points on the plot to exclude them and watch the p-values change.
+
+To use your own data, upload any CSV with an ID, a group, a time/day and a hemolysis column.
+The column names don't have to match exactly; the app detects them.
 
 To run the tests:
 
