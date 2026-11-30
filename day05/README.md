@@ -28,6 +28,28 @@ The expected F, df and p came from an **independent calculation**: by hand
 SciPy, so comparing it to SciPy proves nothing. Comparing it to a different
 method does.
 
+## How to install pytest and run the tests
+
+The tests are in `day04/test_logic.py`, next to the code they test.
+
+1. Open a terminal and go to the `day04` folder:
+   ```
+   cd day04
+   ```
+2. Install the project's packages and pytest (only needed once):
+   ```
+   pip install -r requirements.txt
+   pip install pytest
+   ```
+3. Run the tests:
+   ```
+   python -m pytest test_logic.py -v
+   ```
+
+`-v` prints one line per test. If everything works, you should see all 5 tests marked `PASSED`
+and a final line like `5 passed`. If a test fails, pytest marks it `FAILED` and shows which check
+did not match.
+
 ## Extra Learning
 
 **Where tests live.** Tests go in a separate file next to the code, named

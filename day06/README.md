@@ -122,9 +122,25 @@ highest hemolysis). Try clicking a few points on the plot to exclude them and wa
 To use your own data, upload any CSV with an ID, a group, a time/day and a hemolysis column.
 The column names don't have to match exactly; the app detects them.
 
-To run the tests:
+## How to install pytest and run the tests
 
-```
-python -m pytest -q test_logic.py test_app.py
-```
+The tests are in `test_logic.py` (the analysis) and `test_app.py` (the website).
+
+1. Open a terminal and go to the `day06` folder:
+   ```
+   cd day06
+   ```
+2. Install the packages. `requirements.txt` already includes pytest, so this one command installs
+   everything (only needed once):
+   ```
+   pip install -r requirements.txt
+   ```
+   If you already installed the other packages and only need pytest, run `pip install pytest`.
+3. Run the tests:
+   ```
+   python -m pytest test_logic.py test_app.py -v
+   ```
+
+`-v` prints one line per test. If everything works, all 34 tests are marked `PASSED` and the last
+line says `34 passed`. If a test fails, pytest marks it `FAILED` and shows which check did not match.
 
